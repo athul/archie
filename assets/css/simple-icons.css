@@ -988,7 +988,7 @@
 .si-chase::before { content: "\ebe9"; }
 .si-chase.si--color::before { color: #117ACA; }
 .si-chatbot::before { content: "\ebea"; }
-.si-chatbot.si--color::before { color: #0066FF; }
+.si-chatbot.si--color::before { color: #df2080; }
 .si-chatwoot::before { content: "\ebeb"; }
 .si-chatwoot.si--color::before { color: #1F93FF; }
 .si-checkio::before { content: "\ebec"; }
@@ -1948,7 +1948,7 @@
 .si-flux::before { content: "\edc9"; }
 .si-flux.si--color::before { color: #5468FF; }
 .si-fluxus::before { content: "\edca"; }
-.si-fluxus.si--color::before { color: #FFFFFF; }
+.si-fluxus.si--color::before { color: #f0f0f0; }
 .si-flyway::before { content: "\edcb"; }
 .si-flyway.si--color::before { color: #CC0200; }
 .si-fmod::before { content: "\edcc"; }
@@ -2080,7 +2080,7 @@
 .si-gatling::before { content: "\ee0b"; }
 .si-gatling.si--color::before { color: #FF9E2A; }
 .si-gatsby::before { content: "\ee0c"; }
-.si-gatsby.si--color::before { color: #663399; }
+.si-gatsby.si--color::before { color: #dd6c3c; }
 .si-gcore::before { content: "\ee0d"; }
 .si-gcore.si--color::before { color: #FF4C00; }
 .si-gdal::before { content: "\ee0e"; }
@@ -2762,7 +2762,7 @@
 .si-jaeger::before { content: "\ef60"; }
 .si-jaeger.si--color::before { color: #66CFE3; }
 .si-jaguar::before { content: "\ef61"; }
-.si-jaguar.si--color::before { color: #FFFFFF; }
+.si-jaguar.si--color::before { color: #f0f0f0; }
 .si-jamboard::before { content: "\ef62"; }
 .si-jamboard.si--color::before { color: #F37C20; }
 .si-jameson::before { content: "\ef63"; }
@@ -3232,7 +3232,7 @@
 .si-lucid::before { content: "\f04b"; }
 .si-lucid.si--color::before { color: #282C33; }
 .si-ludwig::before { content: "\f04c"; }
-.si-ludwig.si--color::before { color: #FFFFFF; }
+.si-ludwig.si--color::before { color: #f0f0f0; }
 .si-lufthansa::before { content: "\f04d"; }
 .si-lufthansa.si--color::before { color: #05164D; }
 .si-lumen::before { content: "\f04e"; }
@@ -4560,7 +4560,7 @@
 .si-reason::before { content: "\f2e3"; }
 .si-reason.si--color::before { color: #DD4B39; }
 .si-reasonstudios::before { content: "\f2e4"; }
-.si-reasonstudios.si--color::before { color: #FFFFFF; }
+.si-reasonstudios.si--color::before { color: #f0f0f0; }
 .si-recoil::before { content: "\f2e5"; }
 .si-recoil.si--color::before { color: #3578E5; }
 .si-red::before { content: "\f2e6"; }
@@ -4850,7 +4850,7 @@
 .si-scopus::before { content: "\f374"; }
 .si-scopus.si--color::before { color: #E9711C; }
 .si-scpfoundation::before { content: "\f375"; }
-.si-scpfoundation.si--color::before { color: #FFFFFF; }
+.si-scpfoundation.si--color::before { color: #f0f0f0; }
 .si-scrapbox::before { content: "\f376"; }
 .si-scrapbox.si--color::before { color: #06B632; }
 .si-scrapy::before { content: "\f377"; }
@@ -5100,7 +5100,7 @@
 .si-sonos::before { content: "\f3f1"; }
 .si-sonos.si--color::before { color: #000000; }
 .si-sony::before { content: "\f3f2"; }
-.si-sony.si--color::before { color: #FFFFFF; }
+.si-sony.si--color::before { color: #f0f0f0; }
 .si-soriana::before { content: "\f3f3"; }
 .si-soriana.si--color::before { color: #D52B1E; }
 .si-soundcharts::before { content: "\f3f4"; }
@@ -5572,7 +5572,7 @@
 .si-tinkercad::before { content: "\f4dd"; }
 .si-tinkercad.si--color::before { color: #1477D1; }
 .si-tinygrad::before { content: "\f4de"; }
-.si-tinygrad.si--color::before { color: #FFFFFF; }
+.si-tinygrad.si--color::before { color: #f0f0f0; }
 .si-tinyletter::before { content: "\f4df"; }
 .si-tinyletter.si--color::before { color: #ED1C24; }
 .si-tistory::before { content: "\f4e0"; }
@@ -5790,7 +5790,7 @@
 .si-unitednations::before { content: "\f54a"; }
 .si-unitednations.si--color::before { color: #009EDB; }
 .si-unity::before { content: "\f54b"; }
-.si-unity.si--color::before { color: #FFFFFF; }
+.si-unity.si--color::before { color: #f0f0f0; }
 .si-unjs::before { content: "\f54c"; }
 .si-unjs.si--color::before { color: #ECDC5A; }
 .si-unlicense::before { content: "\f54d"; }

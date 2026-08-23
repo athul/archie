@@ -1,29 +1,25 @@
-/* fira-sans-regular - latin */
+/* cooperhewitt-book - latin */
 @font-face {
   font-display: swap;
-  font-family: 'Fira Sans';
+  font-family: 'Cooper Hewitt';
   font-style: normal;
   font-weight: 400;
-  src: url('../fonts/fira-sans-v10-latin-regular.eot'); /* IE9 Compat Modes */
-  src: local('Fira Sans Regular'), local('FiraSans-Regular'),
-       url('../fonts/fira-sans-v10-latin-regular.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
-       url('../fonts/fira-sans-v10-latin-regular.woff2') format('woff2'), /* Super Modern Browsers */
-       url('../fonts/fira-sans-v10-latin-regular.woff') format('woff'), /* Modern Browsers */
-       url('../fonts/fira-sans-v10-latin-regular.ttf') format('truetype'), /* Safari, Android, iOS */
-       url('../fonts/fira-sans-v10-latin-regular.svg#FiraSans') format('svg'); /* Legacy iOS */
+  src: url('../fonts/CooperHewitt-Book.eot'); /* IE9 Compat Modes */
+  src: local('Cooper Hewitt Book'), local('cooperhewitt-book'),
+       url('../fonts/CooperHewitt-Book.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+       url('../fonts/CooperHewitt-Book.woff') format('woff'), /* Modern Browsers */
+       url('../fonts/CooperHewitt-Book.ttf') format('truetype'), /* Safari, Android, iOS */
+       url('../fonts/CooperHewitt-Book.svg#cooperhewitt') format('svg'); /* Legacy iOS */
 }
-/* roboto-mono-regular - latin */
+/* source-serif-regular - latin */
 @font-face {
   font-display: swap;
-  font-family: 'Roboto Mono';
+  font-family: 'Source Serif';
   font-style: normal;
   font-weight: 400;
-  src: url('../fonts/roboto-mono-v12-latin-regular.eot'); /* IE9 Compat Modes */
-  src: url('../fonts/roboto-mono-v12-latin-regular.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
-       url('../fonts/roboto-mono-v12-latin-regular.woff2') format('woff2'), /* Super Modern Browsers */
-       url('../fonts/roboto-mono-v12-latin-regular.woff') format('woff'), /* Modern Browsers */
-       url('../fonts/roboto-mono-v12-latin-regular.ttf') format('truetype'), /* Safari, Android, iOS */
-       url('../fonts/roboto-mono-v12-latin-regular.svg#RobotoMono') format('svg'); /* Legacy iOS */
+  src: url('../fonts/SourceSerif4-Regular.otf.woff2') format('woff2'), /* Super Modern Browsers */
+       url('../fonts/SourceSerif4-Regular.otf.woff') format('woff'), /* Modern Browsers */
+       url('../fonts/SourceSerif4-Regular.ttf') format('truetype'), /* Safari, Android, iOS */
 }
 /* ibm-plex-mono-500italic - latin */
 @font-face {
