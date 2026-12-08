@@ -1,6 +1,25 @@
 <head lang="{{ .Site.Language.Lang }}">
 	<meta charset="utf-8" />
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	{{- if eq .Site.Params.mode "toggle" }}
+	<script>
+		(() => {
+			let theme = "light";
+			try {
+				if (localStorage.getItem("theme-storage") === "dark") theme = "dark";
+			} catch {
+				// Keep the default if storage is unavailable.
+			}
+			document.documentElement.dataset.theme = theme;
+		})();
+	</script>
+	<style>
+		:root[data-theme="dark"] {
+			color-scheme: dark;
+			background-color: var(--color-background-dark, #202124);
+		}
+	</style>
+	{{- end }}
 	{{- $title := ( .Title ) -}}
 	{{- $siteTitle := ( .Site.Title ) -}}
 	{{- if .IsHome -}}
@@ -45,9 +64,15 @@
 	{{ $style := resources.Get "css/main.css" | fingerprint }}
 	<link rel="stylesheet" type="text/css" media="screen" href="{{ $style.Permalink }}" />
 
-	{{- if or (eq .Site.Params.mode "auto") (eq .Site.Params.mode "dark") (eq .Site.Params.mode "toggle") -}}
+	{{- if eq .Site.Params.mode "toggle" -}}
+		{{/* Load the whole palette before first paint and let the root attribute select it. */}}
+		{{ $darkstyle := resources.Get "css/dark.css" }}
+		{{ $scopedCSS := printf ":where(:root[data-theme=\"dark\"]) {\n%s\n}\n" $darkstyle.Content }}
+		{{ $toggleStyle := resources.FromString "css/dark-toggle.css" $scopedCSS | fingerprint }}
+		<link rel="stylesheet" type="text/css" href="{{ $toggleStyle.Permalink }}" />
+	{{- else if or (eq .Site.Params.mode "auto") (eq .Site.Params.mode "dark") -}}
 		{{ $darkstyle := resources.Get "css/dark.css" | fingerprint }}
-		<link id="darkModeStyle" rel="stylesheet" type="text/css" href="{{ $darkstyle.Permalink }}" {{ if eq .Site.Params.mode "auto" }}media="(prefers-color-scheme: dark)"{{ end }} {{ if eq .Site.Params.mode "toggle" }}disabled{{ end }} />
+		<link id="darkModeStyle" rel="stylesheet" type="text/css" href="{{ $darkstyle.Permalink }}" {{ if eq .Site.Params.mode "auto" }}media="(prefers-color-scheme: dark)"{{ end }} />
 	{{- end -}}
 
 	<!-- Mathjax support -->
