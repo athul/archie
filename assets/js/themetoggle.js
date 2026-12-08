@@ -11,11 +11,19 @@ function updateThemeIcon(mode) {
     themeButton.dataset.theme = mode;
 }
 
-function setTheme(mode) {
+function applyTheme(mode) {
     document.documentElement.dataset.theme = mode;
     const darkModeStyle = document.getElementById("darkModeStyle");
-    if (darkModeStyle) darkModeStyle.media = mode === "dark" ? "all" : "not all";
+    if (darkModeStyle) {
+        darkModeStyle.media = mode === "dark" ? "all" : "not all";
+        // Older templates initially disable the stylesheet.
+        if (mode === "dark") darkModeStyle.disabled = false;
+    }
     updateThemeIcon(mode);
+}
+
+function setTheme(mode) {
+    applyTheme(mode);
     try {
         localStorage.setItem("theme-storage", mode);
     } catch {
@@ -27,4 +35,12 @@ function toggleTheme() {
     setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 }
 
-updateThemeIcon(document.documentElement.dataset.theme);
+function getStoredTheme() {
+    try {
+        return localStorage.getItem("theme-storage") === "dark" ? "dark" : "light";
+    } catch {
+        return "light";
+    }
+}
+
+applyTheme(document.documentElement.dataset.theme || getStoredTheme());
