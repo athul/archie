@@ -64,15 +64,16 @@
 	{{ $style := resources.Get "css/main.css" | fingerprint }}
 	<link rel="stylesheet" type="text/css" media="screen" href="{{ $style.Permalink }}" />
 
-	{{- if eq .Site.Params.mode "toggle" }}
-		{{- $darkstyle := resources.Get "css/dark.css" }}
-		{{- /* Keep the stylesheet render-blocking and let the root theme select its rules. */ -}}
-		{{- $scopedCSS := printf ":where(:root[data-theme=\"dark\"]) {\n%s\n}" $darkstyle.Content }}
-		{{- $togglestyle := resources.FromString "css/dark-toggle.css" $scopedCSS | fingerprint }}
-		<link id="darkModeStyle" rel="stylesheet" href="{{ $togglestyle.Permalink }}" />
-	{{- else if or (eq .Site.Params.mode "auto") (eq .Site.Params.mode "dark") }}
+	{{- if or (eq .Site.Params.mode "auto") (eq .Site.Params.mode "dark") (eq .Site.Params.mode "toggle") -}}
 		{{ $darkstyle := resources.Get "css/dark.css" | fingerprint }}
-		<link id="darkModeStyle" rel="stylesheet" type="text/css" href="{{ $darkstyle.Permalink }}" {{ if eq .Site.Params.mode "auto" }}media="(prefers-color-scheme: dark)"{{ end }} />
+		<link id="darkModeStyle" rel="stylesheet" type="text/css" href="{{ $darkstyle.Permalink }}" {{ if eq .Site.Params.mode "auto" }}media="(prefers-color-scheme: dark)"{{ else if eq .Site.Params.mode "toggle" }}media="not all" blocking="render"{{ end }} />
+		{{- if eq .Site.Params.mode "toggle" }}
+		<script>
+			if (document.documentElement.dataset.theme === "dark") {
+				document.getElementById("darkModeStyle").media = "all";
+			}
+		</script>
+		{{- end }}
 	{{- end -}}
 
 	<!-- Mathjax support -->
