@@ -13,10 +13,10 @@ function updateThemeIcon(mode) {
 
 function applyTheme(mode) {
     document.documentElement.dataset.theme = mode;
+    // Older pages switch the stylesheet itself instead of scoping its rules.
     const darkModeStyle = document.getElementById("darkModeStyle");
     if (darkModeStyle) {
         darkModeStyle.media = mode === "dark" ? "all" : "not all";
-        // Older templates initially disable the stylesheet.
         if (mode === "dark") darkModeStyle.disabled = false;
     }
     updateThemeIcon(mode);

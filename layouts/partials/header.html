@@ -64,16 +64,15 @@
 	{{ $style := resources.Get "css/main.css" | fingerprint }}
 	<link rel="stylesheet" type="text/css" media="screen" href="{{ $style.Permalink }}" />
 
-	{{- if or (eq .Site.Params.mode "auto") (eq .Site.Params.mode "dark") (eq .Site.Params.mode "toggle") -}}
+	{{- if eq .Site.Params.mode "toggle" -}}
+		{{/* Load the whole palette before first paint and let the root attribute select it. */}}
+		{{ $darkstyle := resources.Get "css/dark.css" }}
+		{{ $scopedCSS := printf ":where(:root[data-theme=\"dark\"]) {\n%s\n}\n" $darkstyle.Content }}
+		{{ $toggleStyle := resources.FromString "css/dark-toggle.css" $scopedCSS | fingerprint }}
+		<link rel="stylesheet" type="text/css" href="{{ $toggleStyle.Permalink }}" />
+	{{- else if or (eq .Site.Params.mode "auto") (eq .Site.Params.mode "dark") -}}
 		{{ $darkstyle := resources.Get "css/dark.css" | fingerprint }}
-		<link id="darkModeStyle" rel="stylesheet" type="text/css" href="{{ $darkstyle.Permalink }}" {{ if eq .Site.Params.mode "auto" }}media="(prefers-color-scheme: dark)"{{ else if eq .Site.Params.mode "toggle" }}media="not all" blocking="render"{{ end }} />
-		{{- if eq .Site.Params.mode "toggle" }}
-		<script>
-			if (document.documentElement.dataset.theme === "dark") {
-				document.getElementById("darkModeStyle").media = "all";
-			}
-		</script>
-		{{- end }}
+		<link id="darkModeStyle" rel="stylesheet" type="text/css" href="{{ $darkstyle.Permalink }}" {{ if eq .Site.Params.mode "auto" }}media="(prefers-color-scheme: dark)"{{ end }} />
 	{{- end -}}
 
 	<!-- Mathjax support -->

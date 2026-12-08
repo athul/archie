@@ -61,12 +61,6 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Match the dark page colors even if the dark stylesheet is still loading. */
-:where(:root[data-theme="dark"]) body {
-  color: var(--color-text-dark, #ffffff);
-  background-color: var(--color-background-dark, #202124);
-}
-
 * {
   -webkit-tap-highlight-color: transparent;
 }
