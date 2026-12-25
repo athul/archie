@@ -41,8 +41,11 @@
 		<a href="{{ .URL }}">{{ .Name }}</a>
 		{{ end }}
 		{{ if eq .Site.Params.mode "toggle" -}}
+		{{ $themeToggle := resources.Get "js/themetoggle.js" -}}
+		{{/* Keep the original URL available to older pages. */}}
+		{{ $themeToggle.Publish -}}
 		<button id="dark-mode-toggle" class="nav-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" type="button">{{template "feathericon" (dict "UseCDN" .Site.Params.useCDN "Icon" "sun") }}</button>
-		<script src="{{ absURL "js/themetoggle.js" }}"></script>
+		<script src="{{ ($themeToggle | fingerprint).RelPermalink }}"></script>
 		{{ end }}
 	</nav>
 </header>
