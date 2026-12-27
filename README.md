@@ -68,6 +68,8 @@ Note: CSS files should be placed under the `assets` directory e.g. `assets/css/f
 
 ### Callouts
 
+The `text` parameter supports inline Markdown in all callout types, including **bold text** and links.
+
 There are five different types of callout, including this themes original callout and a custom one as well. These callouts are compatible with both light and dark theme modes. 
 
 ![Screenshot from 2025-01-04 19-22-43](https://github.com/user-attachments/assets/bcaf7c3c-2339-449f-8bcb-8a2906d7ddcf)
@@ -97,7 +99,7 @@ This include the ability to set your own callout emoji, title, and css style ele
 #### Tip
 
 ```markdown
-{{< callout type="tip" text="This is a tip callout." >}}
+{{< callout type="tip" text="Read the **[Hugo documentation](https://gohugo.io/documentation/)**." >}}
 ```
 
 #### Warning
