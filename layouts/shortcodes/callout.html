@@ -4,21 +4,18 @@
     {{ if eq $type "alert" }}
     🚨 <u>Alert</u>
     <br />
-    {{ .Get "text" }}
     {{ else if eq $type "custom" }}
     {{ .Get "emoji" }} <u>{{ .Get "title" }}</u>
     <br />
-    {{ .Get "text" }}
     {{ else if eq $type "tip" }}
     🔎 <u>Tip</u>
     <br />
-    {{ .Get "text" }}
     {{ else if eq $type "warning" }}
     ⚠️  <u>Warning</u>
     <br />
-    {{ .Get "text" }}
-    {{ else}}
-    💡 {{ .Get "text" }}
+    {{ else }}
+    💡
     {{ end }}
-    </div>
+    {{ with .Get "text" }}{{ $.Page.RenderString . }}{{ end }}
+  </div>
 </div>
